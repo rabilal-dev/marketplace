@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:marketplace/features/admin/admin_users_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'core/theme/app_theme.dart';
@@ -25,7 +26,7 @@ import 'features/provider/provider_manage_bookings_screen.dart';
 import 'features/provider/provider_earnings_screen.dart';
 import 'features/provider/provider_profile_screen.dart';
 import 'features/admin/admin_dashboard_screen.dart';
-import 'features/admin/admin_users_screen.dart';
+import 'services/auth/auth_provider.dart';
 
 void main() {
   runApp(
@@ -33,6 +34,7 @@ void main() {
       providers: [
         ChangeNotifierProvider(create: (_) => ThemeService()),
         ChangeNotifierProvider(create: (_) => MockData()),
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
       ],
       child: const ProtoServeApp(),
     ),

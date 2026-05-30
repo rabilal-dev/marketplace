@@ -1,10 +1,59 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common_widgets.dart';
+import '../../models/auth_models.dart';
+import '../../services/auth/auth_provider.dart';
 
-class SignupScreen extends StatelessWidget {
+class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
+
+  @override
+  State<SignupScreen> createState() => _SignupScreenState();
+}
+
+class _SignupScreenState extends State<SignupScreen> {
+  final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _handleSignup(BuildContext context) async {
+    final authProvider = Provider.of<AuthProvider>(context, listen: false);
+    authProvider.setLoading(true);
+    
+    final request = SignupRequest(
+      name: _nameController.text,
+      email: _emailController.text,
+      phone: _phoneController.text,
+      password: _passwordController.text,
+    );
+    
+    final response = await authProvider.authService.signup(request);
+    
+    if (mounted) {
+      authProvider.setLoading(false);
+      if (response.success) {
+        // ignore: use_build_context_synchronously
+        context.go('/home');
+      } else {
+        // ignore: use_build_context_synchronously
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(response.message)),
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,32 +96,44 @@ class SignupScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 32),
-              const AppTextField(
+              AppTextField(
                 label: 'Full Name',
                 hint: 'Emma Watson',
+                controller: _nameController,
               ),
               const SizedBox(height: 20),
-              const AppTextField(
+              AppTextField(
                 label: 'Email Address',
                 hint: 'emma.watson@gmail.com',
                 keyboardType: TextInputType.emailAddress,
+                controller: _emailController,
               ),
               const SizedBox(height: 20),
-              const AppTextField(
+              AppTextField(
                 label: 'Mobile Number',
                 hint: '+1 (555) 234-5678',
                 keyboardType: TextInputType.phone,
+                controller: _phoneController,
               ),
               const SizedBox(height: 20),
-              const AppTextField(
+              AppTextField(
                 label: 'Password',
                 hint: 'Min. 8 characters',
                 isPassword: true,
+                controller: _passwordController,
               ),
               const Spacer(),
-              AppButton(
-                label: 'Create Free Account',
-                onPressed: () => context.go('/home'),
+              Consumer<AuthProvider>(
+                builder: (context, authProvider, child) {
+                  return AppButton(
+                    label: authProvider.isLoading ? 'Creating Account...' : 'Create Free Account',
+                    onPressed: () {
+                      if (!authProvider.isLoading) {
+                        _handleSignup(context);
+                      }
+                    },
+                  );
+                },
               ),
               const SizedBox(height: 16),
               Center(
