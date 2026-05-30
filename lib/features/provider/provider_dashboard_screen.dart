@@ -21,8 +21,13 @@ class ProviderDashboardScreen extends StatelessWidget {
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
-                borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(32), bottomRight: Radius.circular(32)),
-                border: Border(bottom: BorderSide(color: Theme.of(context).dividerColor)),
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(32),
+                  bottomRight: Radius.circular(32),
+                ),
+                border: Border(
+                  bottom: BorderSide(color: Theme.of(context).dividerColor),
+                ),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withOpacity(0.05),
@@ -43,7 +48,10 @@ class ProviderDashboardScreen extends StatelessWidget {
                             backgroundColor: AppColors.primary.withOpacity(0.1),
                             child: Text(
                               provider.avatar,
-                              style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
+                              style: const TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -52,23 +60,49 @@ class ProviderDashboardScreen extends StatelessWidget {
                             children: [
                               Text(
                                 'PROVIDER SYSTEM',
-                                style: Theme.of(context).textTheme.labelSmall?.copyWith(fontSize: 8, fontWeight: FontWeight.bold),
+                                style: Theme.of(context).textTheme.labelSmall
+                                    ?.copyWith(
+                                      fontSize: 8,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                               ),
-                              Text(provider.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+                              Text(
+                                provider.name,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ],
                           ),
                         ],
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.success.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Row(
                           children: [
-                            Text('● ', style: TextStyle(color: AppColors.success, fontSize: 10)),
-                            Text('Online', style: TextStyle(color: AppColors.success, fontSize: 8, fontWeight: FontWeight.bold)),
+                            Text(
+                              '● ',
+                              style: TextStyle(
+                                color: AppColors.success,
+                                fontSize: 10,
+                              ),
+                            ),
+                            Text(
+                              'Online',
+                              style: TextStyle(
+                                color: AppColors.success,
+                                fontSize: 8,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -77,9 +111,25 @@ class ProviderDashboardScreen extends StatelessWidget {
                   const SizedBox(height: 24),
                   Row(
                     children: [
-                      Expanded(child: _buildStatCard(context, 'MAY EARNINGS', '\$3,420.00', '↑ 12% vs last week', AppColors.success)),
+                      Expanded(
+                        child: _buildStatCard(
+                          context,
+                          'MAY EARNINGS',
+                          '\$3,420.00',
+                          '↑ 12% vs last week',
+                          AppColors.success,
+                        ),
+                      ),
                       const SizedBox(width: 12),
-                      Expanded(child: _buildStatCard(context, 'VETTED SCORE', '★ ${provider.rating}', '${provider.taskCount} reviews', AppColors.primary)),
+                      Expanded(
+                        child: _buildStatCard(
+                          context,
+                          'VETTED SCORE',
+                          '★ ${provider.rating}',
+                          '${provider.taskCount} reviews',
+                          AppColors.primary,
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -94,7 +144,9 @@ class ProviderDashboardScreen extends StatelessWidget {
                   children: [
                     Text(
                       'WEEKLY ANALYTICS',
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     Container(
@@ -102,7 +154,9 @@ class ProviderDashboardScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(24),
-                        border: Border.all(color: Theme.of(context).dividerColor),
+                        border: Border.all(
+                          color: Theme.of(context).dividerColor,
+                        ),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -122,16 +176,25 @@ class ProviderDashboardScreen extends StatelessWidget {
                       children: [
                         Text(
                           'TASK DISPATCHES (2)',
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         const Text(
                           'Manage',
-                          style: TextStyle(color: AppColors.primary, fontSize: 10, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            color: AppColors.primary,
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 16),
-                    _buildDispatchCard(context, 'Emma Watson', 'Sofa Wash • Today at 02:00 PM'),
+                    _buildDispatchCard(
+                      context,
+                      'Emma Watson',
+                      'Sofa Wash • Today at 02:00 PM',
+                    ),
                     const SizedBox(height: 80),
                   ],
                 ),
@@ -140,11 +203,20 @@ class ProviderDashboardScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: const AppBottomNav(currentIndex: 0, role: UserRole.provider),
+      bottomNavigationBar: const AppBottomNav(
+        currentIndex: 0,
+        role: UserRole.provider,
+      ),
     );
   }
 
-  Widget _buildStatCard(BuildContext context, String label, String value, String subValue, Color color) {
+  Widget _buildStatCard(
+    BuildContext context,
+    String label,
+    String value,
+    String subValue,
+    Color color,
+  ) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -155,17 +227,38 @@ class ProviderDashboardScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(fontSize: 8, fontWeight: FontWeight.bold, color: AppColors.darkTextSecondary)),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 8,
+              fontWeight: FontWeight.bold,
+              color: AppColors.darkTextSecondary,
+            ),
+          ),
           const SizedBox(height: 4),
-          Text(value, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(
+            value,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
           const SizedBox(height: 2),
-          Text(subValue, style: TextStyle(fontSize: 8, color: color, fontWeight: FontWeight.bold)),
+          Text(
+            subValue,
+            style: TextStyle(
+              fontSize: 8,
+              color: color,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildBar(String day, double heightFactor, {bool isHighlight = false}) {
+  Widget _buildBar(
+    String day,
+    double heightFactor, {
+    bool isHighlight = false,
+  }) {
     return Column(
       children: [
         Container(
@@ -174,11 +267,25 @@ class ProviderDashboardScreen extends StatelessWidget {
           decoration: BoxDecoration(
             color: isHighlight ? AppColors.primary : AppColors.lightBorder,
             borderRadius: BorderRadius.circular(6),
-            boxShadow: isHighlight ? [BoxShadow(color: AppColors.primary.withOpacity(0.3), blurRadius: 10)] : null,
+            boxShadow: isHighlight
+                ? [
+                    BoxShadow(
+                      color: AppColors.primary.withOpacity(0.3),
+                      blurRadius: 10,
+                    ),
+                  ]
+                : null,
           ),
         ),
         const SizedBox(height: 8),
-        Text(day, style: const TextStyle(fontSize: 8, color: AppColors.darkTextSecondary, fontWeight: FontWeight.bold)),
+        Text(
+          day,
+          style: const TextStyle(
+            fontSize: 8,
+            color: AppColors.darkTextSecondary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ],
     );
   }
@@ -199,8 +306,19 @@ class ProviderDashboardScreen extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                  Text(detail, style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 9)),
+                  Text(
+                    name,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    detail,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(fontSize: 9),
+                  ),
                 ],
               ),
               Container(
@@ -209,8 +327,14 @@ class ProviderDashboardScreen extends StatelessWidget {
                   color: AppColors.warning.withOpacity(0.15),
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: const Text('Pending Acceptance',
-                    style: TextStyle(color: AppColors.warning, fontSize: 8, fontWeight: FontWeight.bold)),
+                child: const Text(
+                  'Pending Acceptance',
+                  style: TextStyle(
+                    color: AppColors.warning,
+                    fontSize: 8,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ],
           ),
@@ -224,7 +348,10 @@ class ProviderDashboardScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     minimumSize: Size.zero,
                   ),
-                  child: const Text('Chat Client', style: TextStyle(fontSize: 10)),
+                  child: const Text(
+                    'Chat Client',
+                    style: TextStyle(fontSize: 10),
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
@@ -236,8 +363,13 @@ class ProviderDashboardScreen extends StatelessWidget {
                     minimumSize: Size.zero,
                     side: BorderSide(color: Theme.of(context).dividerColor),
                   ),
-                  child: Text('Accept Task',
-                      style: TextStyle(fontSize: 10, color: Theme.of(context).textTheme.bodyLarge?.color)),
+                  child: Text(
+                    'Accept Task',
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: Theme.of(context).textTheme.bodyLarge?.color,
+                    ),
+                  ),
                 ),
               ),
             ],

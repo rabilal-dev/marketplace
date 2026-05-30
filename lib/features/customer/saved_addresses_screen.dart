@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/mock/mock_data.dart';
@@ -31,7 +32,7 @@ class _SavedAddressesScreenState extends State<SavedAddressesScreen> {
     return Scaffold(
       appBar: AppHeader(
         title: _isAddingAddress ? 'Add New Address' : 'Saved Addresses',
-        showBackButton: true,
+        backAction: () => context.go('/profile'),
       ),
       body: _isAddingAddress ? _buildAddAddressForm(context, mockData) : _buildAddressList(context, mockData),
     );

@@ -39,7 +39,7 @@ class ServiceDetailScreen extends StatelessWidget {
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: InkWell(
-                            onTap: () => context.go('/home'),
+                            onTap: () => context.pop(),
                             child: Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
@@ -161,7 +161,7 @@ class ServiceDetailScreen extends StatelessWidget {
                   Expanded(
                     child: AppButton(
                       label: 'Choose Provider',
-                      onPressed: () => context.go('/provider-select'),
+                      onPressed: () => context.push('/provider-select/$id'),
                     ),
                   ),
                 ],

@@ -6,7 +6,8 @@ import '../../core/mock/mock_data.dart';
 import '../../core/widgets/common_widgets.dart';
 
 class ProviderSelectScreen extends StatefulWidget {
-  const ProviderSelectScreen({super.key});
+  final String serviceId;
+  const ProviderSelectScreen({super.key, required this.serviceId});
 
   @override
   State<ProviderSelectScreen> createState() => _ProviderSelectScreenState();
@@ -20,7 +21,10 @@ class _ProviderSelectScreenState extends State<ProviderSelectScreen> {
     final mockData = Provider.of<MockData>(context);
 
     return Scaffold(
-      appBar: const AppHeader(title: 'Choose Provider'),
+      appBar: AppHeader(
+        title: 'Choose Provider',
+        backAction: () => context.push('/service-detail/${widget.serviceId}'),
+      ),
       body: Column(
         children: [
           Expanded(
@@ -42,7 +46,9 @@ class _ProviderSelectScreenState extends State<ProviderSelectScreen> {
                   context.go('/booking-flow');
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Please select a provider first.')),
+                    const SnackBar(
+                      content: Text('Please select a provider first.'),
+                    ),
                   );
                 }
               },
@@ -66,7 +72,9 @@ class _ProviderSelectScreenState extends State<ProviderSelectScreen> {
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? AppColors.primary : Theme.of(context).dividerColor,
+            color: isSelected
+                ? AppColors.primary
+                : Theme.of(context).dividerColor,
             width: isSelected ? 2 : 1,
           ),
           boxShadow: isSelected
@@ -75,7 +83,7 @@ class _ProviderSelectScreenState extends State<ProviderSelectScreen> {
                     color: AppColors.primary.withOpacity(0.1),
                     blurRadius: 20,
                     offset: const Offset(0, 10),
-                  )
+                  ),
                 ]
               : null,
         ),
@@ -91,23 +99,39 @@ class _ProviderSelectScreenState extends State<ProviderSelectScreen> {
                       backgroundColor: AppColors.primary.withOpacity(0.1),
                       child: Text(
                         provider.avatar,
-                        style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 12),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(provider.name, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                        Text(
+                          provider.name,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.primary.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
                             provider.tag.toUpperCase(),
-                            style: const TextStyle(color: AppColors.primary, fontSize: 8, fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                              color: AppColors.primary,
+                              fontSize: 8,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ],
@@ -117,9 +141,20 @@ class _ProviderSelectScreenState extends State<ProviderSelectScreen> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('\$${provider.price.toStringAsFixed(2)}',
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
-                    const Text('fixed rate', style: TextStyle(color: AppColors.darkTextSecondary, fontSize: 8)),
+                    Text(
+                      '\$${provider.price.toStringAsFixed(2)}',
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const Text(
+                      'fixed rate',
+                      style: TextStyle(
+                        color: AppColors.darkTextSecondary,
+                        fontSize: 8,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -130,9 +165,24 @@ class _ProviderSelectScreenState extends State<ProviderSelectScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _buildInfoCol(context, '★ ${provider.rating}', '${provider.taskCount}+ tasks', AppColors.success),
-                _buildInfoCol(context, '${provider.distance} mi', 'Distance', AppColors.primary),
-                _buildInfoCol(context, provider.isOnline ? 'Today' : 'Tomorrow', 'Earliest slot', AppColors.primary),
+                _buildInfoCol(
+                  context,
+                  '★ ${provider.rating}',
+                  '${provider.taskCount}+ tasks',
+                  AppColors.success,
+                ),
+                _buildInfoCol(
+                  context,
+                  '${provider.distance} mi',
+                  'Distance',
+                  AppColors.primary,
+                ),
+                _buildInfoCol(
+                  context,
+                  provider.isOnline ? 'Today' : 'Tomorrow',
+                  'Earliest slot',
+                  AppColors.primary,
+                ),
               ],
             ),
           ],
@@ -141,12 +191,27 @@ class _ProviderSelectScreenState extends State<ProviderSelectScreen> {
     );
   }
 
-  Widget _buildInfoCol(BuildContext context, String title, String subtitle, Color titleColor) {
+  Widget _buildInfoCol(
+    BuildContext context,
+    String title,
+    String subtitle,
+    Color titleColor,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: titleColor)),
-        Text(subtitle, style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 8)),
+        Text(
+          title,
+          style: TextStyle(
+            fontSize: 10,
+            fontWeight: FontWeight.bold,
+            color: titleColor,
+          ),
+        ),
+        Text(
+          subtitle,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 8),
+        ),
       ],
     );
   }

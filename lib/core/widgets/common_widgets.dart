@@ -106,12 +106,14 @@ class AppTextField extends StatelessWidget {
 
 class AppHeader extends StatelessWidget implements PreferredSizeWidget {
   final String title;
+  final Function() backAction;
   final List<Widget>? actions;
   final bool showBackButton;
 
   const AppHeader({
     super.key,
     required this.title,
+    required this.backAction,
     this.actions,
     this.showBackButton = true,
   });
@@ -125,7 +127,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
           ? Padding(
               padding: const EdgeInsets.all(8.0),
               child: InkWell(
-                onTap: () => Navigator.of(context).pop(),
+                onTap: () => backAction(),
                 child: Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,

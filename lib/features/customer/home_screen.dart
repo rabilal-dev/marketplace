@@ -46,7 +46,7 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                   InkWell(
-                    onTap: () => context.go('/notifications'),
+                    onTap: () => context.push('/notifications'),
                     child: Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(

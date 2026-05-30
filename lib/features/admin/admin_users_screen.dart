@@ -9,7 +9,7 @@ class AdminUsersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppHeader(title: 'Trust & Moderation'),
+      appBar: AppHeader(title: 'Trust & Moderation', backAction: ()=> context.go('/admin-dashboard')), // No back action for dashboard
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(

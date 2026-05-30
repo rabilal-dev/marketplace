@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common_widgets.dart';
 
@@ -8,7 +9,7 @@ class ProviderManageBookingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppHeader(title: 'Live Requests'),
+      appBar: AppHeader(title: 'Live Requests', backAction: ()=> context.go('/provider-dashboard')), // No back action for dashboard
       body: ListView.builder(
         padding: const EdgeInsets.all(24),
         itemCount: 1, // Mock 1 for now

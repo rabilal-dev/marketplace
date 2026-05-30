@@ -16,17 +16,29 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
   int _selectedDateIndex = 1;
   String _selectedTime = '02:00 PM';
 
-  final List<String> _dates = ['Sun 24', 'Mon 25', 'Tue 26', 'Wed 27', 'Thu 28'];
+  final List<String> _dates = [
+    'Sun 24',
+    'Mon 25',
+    'Tue 26',
+    'Wed 27',
+    'Thu 28',
+  ];
   final List<String> _times = ['09:00 AM', '12:00 PM', '02:00 PM', '05:00 PM'];
 
   @override
   Widget build(BuildContext context) {
     final mockData = Provider.of<MockData>(context);
     final provider = mockData.providers[0]; // Assuming first for mock
-    final address = mockData.addresses.firstWhere((a) => a.isDefault, orElse: () => mockData.addresses[0]);
+    final address = mockData.addresses.firstWhere(
+      (a) => a.isDefault,
+      orElse: () => mockData.addresses[0],
+    );
 
     return Scaffold(
-      appBar: const AppHeader(title: 'Schedule Booking'),
+      appBar: AppHeader(
+        title: 'Schedule Booking',
+        backAction: () => context.push('/service-detail/1'),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -34,7 +46,9 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
           children: [
             Text(
               'SELECT DATE',
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             SizedBox(
@@ -51,16 +65,22 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
                       width: 64,
                       margin: const EdgeInsets.only(right: 12),
                       decoration: BoxDecoration(
-                        color: isSelected ? AppColors.primary : Theme.of(context).cardColor,
+                        color: isSelected
+                            ? AppColors.primary
+                            : Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: isSelected ? AppColors.primary : Theme.of(context).dividerColor),
+                        border: Border.all(
+                          color: isSelected
+                              ? AppColors.primary
+                              : Theme.of(context).dividerColor,
+                        ),
                         boxShadow: isSelected
                             ? [
                                 BoxShadow(
                                   color: AppColors.primary.withOpacity(0.3),
                                   blurRadius: 10,
                                   offset: const Offset(0, 4),
-                                )
+                                ),
                               ]
                             : null,
                       ),
@@ -72,7 +92,9 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
                             style: TextStyle(
                               fontSize: 9,
                               fontWeight: FontWeight.bold,
-                              color: isSelected ? Colors.white.withOpacity(0.8) : AppColors.darkTextSecondary,
+                              color: isSelected
+                                  ? Colors.white.withOpacity(0.8)
+                                  : AppColors.darkTextSecondary,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -81,7 +103,11 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              color: isSelected ? Colors.white : Theme.of(context).textTheme.bodyLarge?.color,
+                              color: isSelected
+                                  ? Colors.white
+                                  : Theme.of(
+                                      context,
+                                    ).textTheme.bodyLarge?.color,
                             ),
                           ),
                         ],
@@ -94,7 +120,9 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
             const SizedBox(height: 32),
             Text(
               'SELECT TIME SLOT',
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             GridView.builder(
@@ -114,16 +142,22 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
                   onTap: () => setState(() => _selectedTime = time),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: isSelected ? AppColors.primary : Theme.of(context).cardColor,
+                      color: isSelected
+                          ? AppColors.primary
+                          : Theme.of(context).cardColor,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: isSelected ? AppColors.primary : Theme.of(context).dividerColor),
+                      border: Border.all(
+                        color: isSelected
+                            ? AppColors.primary
+                            : Theme.of(context).dividerColor,
+                      ),
                       boxShadow: isSelected
                           ? [
                               BoxShadow(
                                 color: AppColors.primary.withOpacity(0.3),
                                 blurRadius: 10,
                                 offset: const Offset(0, 4),
-                              )
+                              ),
                             ]
                           : null,
                     ),
@@ -133,7 +167,9 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
-                          color: isSelected ? Colors.white : Theme.of(context).textTheme.bodyLarge?.color,
+                          color: isSelected
+                              ? Colors.white
+                              : Theme.of(context).textTheme.bodyLarge?.color,
                         ),
                       ),
                     ),
@@ -144,7 +180,9 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
             const SizedBox(height: 32),
             Text(
               'ASSIGNED EXPERT',
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             Container(
@@ -161,7 +199,10 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
                     backgroundColor: AppColors.primary.withOpacity(0.1),
                     child: Text(
                       provider.avatar,
-                      style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -169,19 +210,31 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(provider.name, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                        Text(
+                          provider.name,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         Text(
                           '${provider.tag} • ★ ${provider.rating}',
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 10),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodySmall?.copyWith(fontSize: 10),
                         ),
                       ],
                     ),
                   ),
                   TextButton(
-                    onPressed: () => context.go('/provider-select'),
+                    onPressed: () => context.go('/provider-select/1'),
                     child: const Text(
                       'Change',
-                      style: TextStyle(color: AppColors.primary, fontSize: 10, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
@@ -193,13 +246,19 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
               children: [
                 Text(
                   'DELIVERY ADDRESS',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 GestureDetector(
                   onTap: () => context.go('/saved-addresses'),
                   child: const Text(
                     'Manage',
-                    style: TextStyle(color: AppColors.primary, fontSize: 10, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      color: AppColors.primary,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ],
@@ -222,15 +281,27 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(address.label, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                          Text(
+                            address.label,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                           Text(
                             '${address.street}, ${address.apartment}',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 10),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.bodySmall?.copyWith(fontSize: 10),
                           ),
                         ],
                       ),
                     ),
-                    const Icon(Icons.chevron_right, color: AppColors.darkTextSecondary, size: 20),
+                    const Icon(
+                      Icons.chevron_right,
+                      color: AppColors.darkTextSecondary,
+                      size: 20,
+                    ),
                   ],
                 ),
               ),
@@ -245,20 +316,28 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
               ),
               child: Column(
                 children: [
-                  _buildPriceRow('Package rate (${provider.name})', '\$${provider.price.toStringAsFixed(2)}'),
+                  _buildPriceRow(
+                    'Package rate (${provider.name})',
+                    '\$${provider.price.toStringAsFixed(2)}',
+                  ),
                   const SizedBox(height: 8),
                   _buildPriceRow('Sanitization kit', '\$5.00'),
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 12),
                     child: Divider(),
                   ),
-                  _buildPriceRow('Total Price', '\$${(provider.price + 5.0).toStringAsFixed(2)}', isBold: true),
+                  _buildPriceRow(
+                    'Total Price',
+                    '\$${(provider.price + 5.0).toStringAsFixed(2)}',
+                    isBold: true,
+                  ),
                 ],
               ),
             ),
             const SizedBox(height: 32),
             AppButton(
-              label: 'Confirm Booking • \$${(provider.price + 5.0).toStringAsFixed(2)}',
+              label:
+                  'Confirm Booking • \$${(provider.price + 5.0).toStringAsFixed(2)}',
               onPressed: () => context.go('/my-bookings'),
             ),
           ],
@@ -275,7 +354,9 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
           label,
           style: TextStyle(
             fontSize: 12,
-            color: isBold ? Theme.of(context).textTheme.bodyLarge?.color : AppColors.darkTextSecondary,
+            color: isBold
+                ? Theme.of(context).textTheme.bodyLarge?.color
+                : AppColors.darkTextSecondary,
             fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
           ),
         ),
@@ -283,7 +364,9 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
           value,
           style: TextStyle(
             fontSize: 14,
-            color: isBold ? AppColors.primary : Theme.of(context).textTheme.bodyLarge?.color,
+            color: isBold
+                ? AppColors.primary
+                : Theme.of(context).textTheme.bodyLarge?.color,
             fontWeight: FontWeight.bold,
           ),
         ),

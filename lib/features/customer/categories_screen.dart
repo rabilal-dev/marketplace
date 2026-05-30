@@ -59,7 +59,7 @@ class CategoriesScreen extends StatelessWidget {
 
   Widget _buildCategoryCard(BuildContext context, dynamic category) {
     return InkWell(
-      onTap: () => context.go('/service-detail/${category.id}'),
+      onTap: () => context.push('/service-detail/${category.id}'),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(

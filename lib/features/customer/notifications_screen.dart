@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 import '../../core/theme/app_colors.dart';
@@ -13,7 +14,7 @@ class NotificationsScreen extends StatelessWidget {
     final mockData = Provider.of<MockData>(context);
 
     return Scaffold(
-      appBar: const AppHeader(title: 'Notifications'),
+      appBar: AppHeader(title: 'Notifications', backAction: ()=> context.push('/home')),
       body: ListView.builder(
         padding: const EdgeInsets.all(24),
         itemCount: mockData.notifications.length,
