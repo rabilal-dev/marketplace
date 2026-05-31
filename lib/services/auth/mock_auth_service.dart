@@ -2,6 +2,7 @@ import '../../models/auth_models.dart';
 import 'auth_service_interface.dart';
 
 class MockAuthService implements AuthService {
+  // Endpoint: POST /api/auth/login
   @override
   Future<AuthResponse> login(LoginRequest request) async {
     // Simulate network delay
@@ -21,6 +22,7 @@ class MockAuthService implements AuthService {
     }
   }
 
+  // Endpoint: POST /api/auth/signup
   @override
   Future<AuthResponse> signup(SignupRequest request) async {
     // Simulate network delay

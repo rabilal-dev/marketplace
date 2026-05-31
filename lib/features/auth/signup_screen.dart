@@ -33,10 +33,11 @@ class _SignupScreenState extends State<SignupScreen> {
     authProvider.setLoading(true);
     
     final request = SignupRequest(
-      name: _nameController.text,
+      fullName: _nameController.text,
       email: _emailController.text,
       phone: _phoneController.text,
       password: _passwordController.text,
+      role: 'customer',
     );
     
     final response = await authProvider.authService.signup(request);

@@ -6,16 +6,18 @@ class LoginRequest {
 }
 
 class SignupRequest {
-  final String name;
+  final String fullName;
   final String email;
-  final String phone;
+  final String? phone;
   final String password;
+  final String role;
 
   SignupRequest({
-    required this.name,
+    required this.fullName,
     required this.email,
-    required this.phone,
+    this.phone,
     required this.password,
+    required this.role,
   });
 }
 
